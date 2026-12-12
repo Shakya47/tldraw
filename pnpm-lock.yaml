@@ -921,6 +921,12 @@ importers:
       '@dimforge/rapier2d-compat':
         specifier: ^0.19.3
         version: 0.19.3
+      '@pip-it-up/core':
+        specifier: ^0.4.0
+        version: 0.4.0
+      '@pip-it-up/react':
+        specifier: ^0.4.0
+        version: 0.4.0(@types/react-dom@19.2.3(@types/react@19.2.7))(@types/react@19.2.7)(react-dom@19.2.1(@types/react@19.2.7)(react@19.2.1))(react@19.2.1)
       '@playwright/test':
         specifier: ^1.61.0
         version: 1.61.0
@@ -7301,6 +7307,24 @@ packages:
   '@pinojs/redact@0.4.0':
     resolution: {integrity: sha512-k2ENnmBugE/rzQfEcdWHcCY+/FM3VLzH9cYEsbdsoqrvzAKRhUZeRNhAZvB8OitQJ1TBed3yqWtdjzS6wJKBwg==}
 
+  '@pip-it-up/core@0.4.0':
+    resolution: {integrity: sha512-bpvYhBmJpSn4lG6W/qFQZdtZBkCfsybl/eGnlmXxJqdMrmhPtYxGJWBACh/gwVJxnvmMgeAJ70trzuL/JInqVw==}
+    engines: {node: '>=20'}
+
+  '@pip-it-up/react@0.4.0':
+    resolution: {integrity: sha512-EnA4NaFMGVXgBR0eCMVBZE0WsSV8+/3bXmyJJ5hBEwoAVou0axrywR94eSy8s9slKfHFR8m68Eq3Z/PErr+K5g==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@types/react': '*'
+      '@types/react-dom': '*'
+      react: '>=18'
+      react-dom: '>=18'
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
+
   '@pkgjs/parseargs@0.11.0':
     resolution: {integrity: sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==}
     engines: {node: '>=14'}
@@ -12452,6 +12476,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.0:
     resolution: {integrity: sha512-lmLf6gtyrPq8tTjSmrO94wBeQbFR3HbLHbuyD69wuyQkImp2hWqMGB47OX65FBkPffO641IP9jWa1z4ivqG26Q==}
@@ -14803,8 +14828,11 @@ packages:
   promise-inflight@1.0.1:
     resolution: {integrity: sha512-6zWPyEOFaQBJYcGMHBKTKJ3u6TBsnMFOIZSa6ce1e/ZrrsOlnHRHbabMjLiBYKp+n44X9eUI6VUPaukCXHuG4g==}
     peerDependencies:
+      '@types/bluebird': '*'
       bluebird: '*'
     peerDependenciesMeta:
+      '@types/bluebird':
+        optional: true
       bluebird:
         optional: true
 
@@ -15856,11 +15884,17 @@ packages:
     engines: {node: '>= 12.0.0'}
     peerDependencies:
       '@babel/core': '*'
+      '@types/babel-plugin-macros': '*'
+      '@types/babel__core': '*'
       '@types/react': '*'
       babel-plugin-macros: '*'
       react: '>= 16.8.0 || 17.x.x || ^18.0.0-0 || ^19.0.0-0'
     peerDependenciesMeta:
       '@babel/core':
+        optional: true
+      '@types/babel-plugin-macros':
+        optional: true
+      '@types/babel__core':
         optional: true
       '@types/react':
         optional: true
@@ -16505,10 +16539,13 @@ packages:
     engines: {node: '>=14'}
     peerDependencies:
       '@nuxt/kit': '*'
+      '@types/nuxt__kit': '*'
       '@types/vite': '*'
       vite: ^6.0.0 || ^7.0.0-0
     peerDependenciesMeta:
       '@nuxt/kit':
+        optional: true
+      '@types/nuxt__kit':
         optional: true
       '@types/vite':
         optional: true
@@ -21173,6 +21210,17 @@ snapshots:
 
   '@pinojs/redact@0.4.0': {}
 
+  '@pip-it-up/core@0.4.0': {}
+
+  '@pip-it-up/react@0.4.0(@types/react-dom@19.2.3(@types/react@19.2.7))(@types/react@19.2.7)(react-dom@19.2.1(@types/react@19.2.7)(react@19.2.1))(react@19.2.1)':
+    dependencies:
+      '@pip-it-up/core': 0.4.0
+      react: 19.2.1
+      react-dom: 19.2.1(@types/react@19.2.7)(react@19.2.1)
+    optionalDependencies:
+      '@types/react': 19.2.7
+      '@types/react-dom': 19.2.3(@types/react@19.2.7)
+
   '@pkgjs/parseargs@0.11.0':
     optional: true
 
@@ -25207,6 +25255,7 @@ snapshots:
       tar: 6.2.1
       unique-filename: 1.1.1
     transitivePeerDependencies:
+      - '@types/bluebird'
       - bluebird
     optional: true
 
@@ -27970,6 +28019,7 @@ snapshots:
       socks-proxy-agent: 6.2.1(supports-color@10.2.2)
       ssri: 8.0.1
     transitivePeerDependencies:
+      - '@types/bluebird'
       - bluebird
       - supports-color
     optional: true
@@ -28786,6 +28836,8 @@ snapshots:
       sharp: 0.35.4(@types/node@22.16.0)
     transitivePeerDependencies:
       - '@babel/core'
+      - '@types/babel-plugin-macros'
+      - '@types/babel__core'
       - '@types/node'
       - babel-plugin-macros
 
@@ -28841,6 +28893,7 @@ snapshots:
       tar: 6.2.1
       which: 2.0.2
     transitivePeerDependencies:
+      - '@types/bluebird'
       - bluebird
       - supports-color
     optional: true
@@ -30887,6 +30940,7 @@ snapshots:
     optionalDependencies:
       node-gyp: 8.4.1(supports-color@10.2.2)
     transitivePeerDependencies:
+      - '@types/bluebird'
       - bluebird
       - supports-color
 
@@ -31807,6 +31861,7 @@ snapshots:
       - '@nuxt/kit'
       - '@types/babel__core'
       - '@types/browserslist'
+      - '@types/nuxt__kit'
       - supports-color
 
   vite-plugin-vue-inspector@5.4.0(supports-color@10.2.2)(vite@8.2.1(@types/node@22.16.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.0)(tsx@4.22.4)(yaml@2.9.0)):

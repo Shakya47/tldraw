@@ -45,6 +45,8 @@
 	},
 	"dependencies": {
 		"@dimforge/rapier2d-compat": "^0.19.3",
+		"@pip-it-up/core": "^0.4.0",
+		"@pip-it-up/react": "^0.4.0",
 		"@playwright/test": "^1.61.0",
 		"@tiptap/core": "^3.12.1",
 		"@tiptap/extension-font-family": "^3.12.1",
